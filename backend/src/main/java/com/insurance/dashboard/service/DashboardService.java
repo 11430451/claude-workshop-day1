@@ -85,6 +85,14 @@ public class DashboardService {
                 .stream().map(PolicyDto::from).collect(Collectors.toList());
     }
 
+    public List<PolicyDto> getFilteredPolicies(String term) {
+        if (term == null || term.isBlank()) {
+            return policyRepo.findAll().stream().map(PolicyDto::from).collect(Collectors.toList());
+        }
+        return policyRepo.search(term.trim(), PageRequest.of(0, 100))
+                .stream().map(PolicyDto::from).collect(Collectors.toList());
+    }
+
     public Page<TransactionDto> getTransactions(int page, int size, LocalDateTime start, LocalDateTime end, String search) {
         PageRequest pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "transactionDate"));
         String s = (search != null && !search.isBlank()) ? search.trim() : null;
