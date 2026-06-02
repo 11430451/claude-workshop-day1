@@ -33,7 +33,7 @@ export function BudgetVsActual() {
             <XAxis dataKey="category" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
             <YAxis tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} unit="k" />
             <Tooltip
-              formatter={(val, name) => [`$${val}k`, name as string]}
+              formatter={(val: number, name: string) => [`$${val}k`, name]}
               contentStyle={{ borderRadius: 8, border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,.08)' }}
             />
             <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />

@@ -34,12 +34,33 @@ export interface Transaction {
   description: string
 }
 
+export interface SortMeta {
+  sorted: boolean
+  unsorted: boolean
+  empty: boolean
+}
+
+export interface PageableMeta {
+  pageNumber: number
+  pageSize: number
+  offset: number
+  paged: boolean
+  unpaged: boolean
+  sort: SortMeta
+}
+
 export interface PagedResponse<T> {
   content: T[]
   totalElements: number
   totalPages: number
   number: number
   size: number
+  numberOfElements: number
+  first: boolean
+  last: boolean
+  empty: boolean
+  pageable: PageableMeta
+  sort: SortMeta
 }
 
 export interface PolicySearchResult {
