@@ -37,14 +37,20 @@ public class DashboardController {
         return ResponseEntity.ok(service.getBudgetComparison());
     }
 
+    @GetMapping("/policies")
+    public ResponseEntity<List<PolicyDto>> searchPolicies(@RequestParam(defaultValue = "") String search) {
+        return ResponseEntity.ok(service.searchPolicies(search));
+    }
+
     @GetMapping("/transactions")
     public ResponseEntity<Page<TransactionDto>> getTransactions(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+            @RequestParam(required = false) String search) {
         LocalDateTime start = startDate != null ? startDate.atStartOfDay() : null;
         LocalDateTime end   = endDate   != null ? endDate.atTime(23, 59, 59) : null;
-        return ResponseEntity.ok(service.getTransactions(page, size, start, end));
+        return ResponseEntity.ok(service.getTransactions(page, size, start, end, search));
     }
 }

@@ -14,15 +14,20 @@ import java.time.LocalDateTime;
 @Repository
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
-    @Query(value = "SELECT t FROM Transaction t JOIN FETCH t.policy " +
+    @Query(value = "SELECT t FROM Transaction t JOIN FETCH t.policy p " +
                    "WHERE (:start IS NULL OR t.transactionDate >= :start) " +
-                   "AND (:end IS NULL OR t.transactionDate <= :end)",
-           countQuery = "SELECT COUNT(t) FROM Transaction t " +
+                   "AND (:end IS NULL OR t.transactionDate <= :end) " +
+                   "AND (:search IS NULL OR LOWER(p.holderName) LIKE LOWER(CONCAT('%', :search, '%')) " +
+                   "     OR LOWER(p.policyNumber) LIKE LOWER(CONCAT('%', :search, '%')))",
+           countQuery = "SELECT COUNT(t) FROM Transaction t JOIN t.policy p " +
                    "WHERE (:start IS NULL OR t.transactionDate >= :start) " +
-                   "AND (:end IS NULL OR t.transactionDate <= :end)")
+                   "AND (:end IS NULL OR t.transactionDate <= :end) " +
+                   "AND (:search IS NULL OR LOWER(p.holderName) LIKE LOWER(CONCAT('%', :search, '%')) " +
+                   "     OR LOWER(p.policyNumber) LIKE LOWER(CONCAT('%', :search, '%')))")
     Page<Transaction> findFiltered(
             @Param("start") LocalDateTime start,
             @Param("end") LocalDateTime end,
+            @Param("search") String search,
             Pageable pageable);
 
     @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.type = 'PREMIUM' AND t.status = 'COMPLETED'")

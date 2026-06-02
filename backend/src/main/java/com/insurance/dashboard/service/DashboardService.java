@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
@@ -78,8 +79,15 @@ public class DashboardService {
         return result;
     }
 
-    public Page<TransactionDto> getTransactions(int page, int size, LocalDateTime start, LocalDateTime end) {
+    public List<PolicyDto> searchPolicies(String term) {
+        if (term == null || term.isBlank()) return List.of();
+        return policyRepo.search(term.trim(), PageRequest.of(0, 10))
+                .stream().map(PolicyDto::from).collect(Collectors.toList());
+    }
+
+    public Page<TransactionDto> getTransactions(int page, int size, LocalDateTime start, LocalDateTime end, String search) {
         PageRequest pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "transactionDate"));
-        return txRepo.findFiltered(start, end, pageable).map(TransactionDto::from);
+        String s = (search != null && !search.isBlank()) ? search.trim() : null;
+        return txRepo.findFiltered(start, end, s, pageable).map(TransactionDto::from);
     }
 }

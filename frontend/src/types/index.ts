@@ -41,3 +41,12 @@ export interface PagedResponse<T> {
   number: number
   size: number
 }
+
+export interface PolicySearchResult {
+  id: number
+  policyNumber: string
+  holderName: string
+  category: string
+  status: string
+  premiumAmount: number
+}
